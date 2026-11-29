@@ -227,7 +227,7 @@ jobs:
       - name: 📋 Terraform Plan
         if: ${{ inputs.target == '' && inputs.target_file == '' }}
         id: tf-plan
-        uses: dflook/terraform-plan@3f1559b085c5ceff68c3724c9b66c015a6c940cd # v3.0.0
+        uses: dflook/terraform-plan@a96e6b967241380e532d9059f275b87a1a4060cb # v3.1.3
         with:
           path: ${{ inputs.working_directory }}
           var_file: ${{ inputs.var_file }}
