@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.1.8] - 2026-12-07
+### :sparkles: New Features
+- [`7e70346`](https://github.com/clouddrove/github-shared-workflows/commit/7e70346682dcd5f72edb407e76314489a71cec0a) - **smurf-tf**: auto_approve input to skip the approval step *(PR [#456](https://github.com/clouddrove/github-shared-workflows/pull/456) by [@clouddrove-ci](https://github.com/clouddrove-ci))*
+- [`600c3ce`](https://github.com/clouddrove/github-shared-workflows/commit/600c3ce637c8bc80a2e61c9c33f0125fedb1ec98) - **tf-diff-checks**: add workflow permission to allow assuming aws oidc role *(PR [#458](https://github.com/clouddrove/github-shared-workflows/pull/458) by [@hahirwar-cd](https://github.com/hahirwar-cd))*
+
+### :bug: Bug Fixes
+- [`c766cbb`](https://github.com/clouddrove/github-shared-workflows/commit/c766cbba7ac7ca535b7bd0b5fd95c7264ed1f74c) - **smurf-tf-drift**: false drift detection and add env-specific alerts *(PR [#452](https://github.com/clouddrove/github-shared-workflows/pull/452) by [@sunnymor-cd](https://github.com/sunnymor-cd))*
+- [`5ff85ae`](https://github.com/clouddrove/github-shared-workflows/commit/5ff85ae22e330b983d50f0dca797adfbd347192d) - **tf-diff-checks**: do not fail the PR when the target branch does not plan *(PR [#462](https://github.com/clouddrove/github-shared-workflows/pull/462) by [@tf-bot](https://github.com/tf-bot))*
+- [`3012458`](https://github.com/clouddrove/github-shared-workflows/commit/3012458fe6e767494d350dcd7f6ad817aa9f5308) - auto-merge only patch and minor Dependabot updates after all checks pass *(PR [#463](https://github.com/clouddrove/github-shared-workflows/pull/463) by [@tf-bot](https://github.com/tf-bot))*
+- [`7b34565`](https://github.com/clouddrove/github-shared-workflows/commit/7b345655b5babe3e7fa149b3e9cdb638ca9e87ac) - **auto-assignee**: handle fork PR permissions and external assignees *(PR [#459](https://github.com/clouddrove/github-shared-workflows/pull/459) by [@vishwanath-acharya-cd](https://github.com/vishwanath-acharya-cd))*
+
+
 ## [v2.1.7] - 2026-08-11
 ### :sparkles: New Features
 - [`5a15692`](https://github.com/clouddrove/github-shared-workflows/commit/5a15692ae38a05cc3aa3b7ab6744add91e9b8591) - **naoru-ai**: add naoru AI failure diagnosis to core build/deploy workflows *(PR [#397](https://github.com/clouddrove/github-shared-workflows/pull/397) by [@clouddrove-ci](https://github.com/clouddrove-ci))*
@@ -632,3 +644,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [v2.1.4]: https://github.com/clouddrove/github-shared-workflows/compare/2.1.3...v2.1.4
 [v2.1.6]: https://github.com/clouddrove/github-shared-workflows/compare/v2.1.5...v2.1.6
 [v2.1.7]: https://github.com/clouddrove/github-shared-workflows/compare/v2.1.6...v2.1.7
+[v2.1.8]: https://github.com/clouddrove/github-shared-workflows/compare/v2.1.7...v2.1.8
