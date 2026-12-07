@@ -88,6 +88,7 @@ on:
 jobs:
   terraform-plan-diff:
     permissions:
+      id-token: write
       contents: read
       pull-requests: write
       issues: write
@@ -150,11 +151,18 @@ jobs:
           git fetch origin ${{ inputs.target_branch }}
           git checkout ${{ inputs.target_branch }}
 
+      # The target branch can be broken (for example on a newer provider) and the PR may be the fix.
+      # Its plan is only the base of the diff, so a failure there must not fail the PR.
       - name: 🚀 Terraform Init (target branch)
+        id: init_target
+        continue-on-error: true
         working-directory: ${{ inputs.terraform_directory }}
         run: terraform init -upgrade
 
       - name: 📐 Terraform Plan (target branch)
+        id: plan_target
+        if: steps.init_target.outcome == 'success'
+        continue-on-error: true
         working-directory: ${{ inputs.terraform_directory }}
         run: |
           export ARM_SUBSCRIPTION_ID=${{ secrets.ARM_SUBSCRIPTION_ID }}
@@ -162,7 +170,13 @@ jobs:
 
       - name: 💾 Save target plan
         working-directory: ${{ inputs.terraform_directory }}
-        run: terraform show -no-color tfplan-target > plan-target.txt
+        run: |
+          if [ "${{ steps.plan_target.outcome }}" = "success" ]; then
+            terraform show -no-color tfplan-target > plan-target.txt
+          else
+            echo "::warning::Target branch ${{ inputs.target_branch }} does not plan; diff is against an empty base."
+            echo "# ${{ inputs.target_branch }} does not plan (broken base). The full PR plan is the change." > plan-target.txt
+          fi
 
       - name: 🧾 Generate Terraform Plan Diff
         uses: int128/diff-action@4ea4f95e4684b2c719b963eefd7ff4b76d06ff8b # v2.36.0
