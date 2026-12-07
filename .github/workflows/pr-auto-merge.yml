@@ -24,12 +24,59 @@ on:
         required: false
 
 jobs:
+  # Majors are left for a person: only patch and minor updates go on to approve and merge.
+  metadata:
+    name: Dependabot update type
+    runs-on: ubuntu-latest
+    if: github.actor == 'dependabot[bot]'
+    permissions:
+      pull-requests: read
+    outputs:
+      update-type: ${{ steps.meta.outputs.update-type }}
+    steps:
+      - name: Fetch Dependabot metadata
+        id: meta
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+  # Every other check on the PR (validate, plan, checkov, ...) must pass, not only the listed ones.
+  all-checks:
+    name: Wait for all PR checks
+    needs: metadata
+    runs-on: ubuntu-latest
+    if: needs.metadata.outputs.update-type != 'version-update:semver-major'
+    permissions:
+      checks: read
+      pull-requests: read
+    steps:
+      - name: Wait until no check is pending, fail on any failed check
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          WORKFLOW: ${{ github.workflow }}
+        run: |
+          sleep 120
+          for _ in $(seq 1 80); do
+            json=$(gh pr checks "$PR_URL" --json name,bucket,workflow \
+              --jq "[.[] | select(.workflow != \"$WORKFLOW\")]") || true
+            failed=$(jq -r '.[] | select(.bucket == "fail" or .bucket == "cancel") | .name' <<<"$json")
+            if [ -n "$failed" ]; then echo "Failed checks:"; echo "$failed"; exit 1; fi
+            if [ "$(jq '[.[] | select(.bucket == "pending")] | length' <<<"$json")" = 0 ]; then
+              echo "All checks passed"; exit 0
+            fi
+            sleep 30
+          done
+          echo "Timed out waiting for checks"; exit 1
+
   static-checks:
     name: Check Static Analysis
     runs-on: ubuntu-latest
     strategy:
       matrix:
         tf-checks: ["tf-lint / tflint", "tfsec / tfsec sarif report", "${{ inputs.tfcheck }}"]
+    needs: all-checks
     if: github.actor == 'dependabot[bot]' && !inputs.azure_cloud
     steps:
       - name: Wait for 2 Minutes
@@ -52,6 +99,7 @@ jobs:
       contents: read
       checks: read
       pull-requests: read
+    needs: all-checks
     if: |
       github.actor == 'dependabot[bot]' &&
       inputs.azure_cloud == true &&
