@@ -53,15 +53,19 @@ jobs:
 
     steps:
       - name: Validate PR title format
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          INPUT_TYPES: ${{ inputs.types }}
+          SUBJECT_PATTERN: ${{ inputs.subjectPattern }}
+          REQUIRE_SCOPE: ${{ inputs.requireScope }}
         run: |
-          TITLE="${{ github.event.pull_request.title }}"
-          echo "PR Title: $TITLE"
+          printf 'PR Title: %s\n' "$TITLE"
 
           shopt -s nocasematch
-          TYPES=$(echo "${{ inputs.types }}" | tr ',\n' '|' | sed 's/|$//')
+          TYPES=$(printf '%s' "$INPUT_TYPES" | tr ',\n' '|' | sed 's/|$//')
 
           # Full regex for conventional commits
-          FULL_REGEX="^(${TYPES})(\([a-zA-Z0-9_-]+\))?:\s+${{ inputs.subjectPattern }}$"
+          FULL_REGEX="^(${TYPES})(\([a-zA-Z0-9_-]+\))?:[[:space:]]+${SUBJECT_PATTERN}$"
 
           if [[ ! "$TITLE" =~ $FULL_REGEX ]]; then
             echo "::error::PR title does not follow Conventional Commit format."
@@ -76,12 +80,12 @@ jobs:
             echo "  docs(readme): Update README"
             echo ""
             echo "Allowed types:"
-            echo "${{ inputs.types }}"
+            printf '%s\n' "$INPUT_TYPES"
             exit 1
           fi
 
           # Enforce scope if required
-          if [[ "${{ inputs.requireScope }}" == "true" ]]; then
+          if [[ "$REQUIRE_SCOPE" == "true" ]]; then
             if [[ ! "$TITLE" =~ ^(${TYPES})\([a-zA-Z0-9_-]+\): ]]; then
               echo "::error::PR title must include a scope because requireScope=true"
               echo "Example:"
