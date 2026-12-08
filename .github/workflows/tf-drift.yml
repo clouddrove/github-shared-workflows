@@ -47,6 +47,11 @@ on:
         type: string
         default: 300s
         description: 'Desired lifetime duration of the access token, in seconds'
+      drift_issue_title:
+        required: false
+        type: string
+        default: 'Terraform Configuration Drift Detected'
+        description: 'Title of the drift issue. Set one per environment when several environments share a repo, so a clean run in one does not close another environment drift issue.'
       project_id:
         required: false
         type: string
@@ -210,21 +215,25 @@ jobs:
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           SUMMARY: "${{ steps.tf-plan-string.outputs.summary }}"
+          ISSUE_TITLE: ${{ inputs.drift_issue_title }}
         with:
           github-token: ${{ secrets.GITHUB }}
           script: |
             const body = `${process.env.SUMMARY}`;
-            const title = 'Terraform Configuration Drift Detected';
+            const title = process.env.ISSUE_TITLE;
             const creator = 'github-actions[bot]'
 
             // Look to see if there is an existing drift issue
-            const issues = await github.rest.issues.listForRepo({
+            // listForRepo has no title filter (a title parameter is ignored), so
+            // match the exact title here; otherwise any open bot issue is picked.
+            const open = await github.paginate(github.rest.issues.listForRepo, {
               owner: context.repo.owner,
               repo: context.repo.repo,
               state: 'open',
               creator: creator,
-              title: title
+              per_page: 100
             })
+            const issues = { data: open.filter(i => !i.pull_request && i.title === title) }
 
             if( issues.data.length > 0 ) {
               // We assume there shouldn't be more than 1 open issue, since we update any issue we find
@@ -256,20 +265,25 @@ jobs:
       - name: ✅ Publish Drift Report
         if: steps.tf-plan.outputs.exitcode == 0
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          ISSUE_TITLE: ${{ inputs.drift_issue_title }}
         with:
           github-token: ${{ secrets.GITHUB }}
           script: |
-            const title = 'Terraform Configuration Drift Detected';
+            const title = process.env.ISSUE_TITLE;
             const creator = 'github-actions[bot]'
 
             // Look to see if there is an existing drift issue
-            const issues = await github.rest.issues.listForRepo({
+            // listForRepo has no title filter (a title parameter is ignored), so
+            // match the exact title here; otherwise any open bot issue is picked.
+            const open = await github.paginate(github.rest.issues.listForRepo, {
               owner: context.repo.owner,
               repo: context.repo.repo,
               state: 'open',
               creator: creator,
-              title: title
+              per_page: 100
             })
+            const issues = { data: open.filter(i => !i.pull_request && i.title === title) }
 
             if( issues.data.length > 0 ) {
               const issue = issues.data[0]
