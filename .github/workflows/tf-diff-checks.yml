@@ -55,6 +55,11 @@ on:
         required: false
         type: string
         description: 'ID of the default project to use for future API calls and invocations.'
+      allow_provider_upgrade:
+        required: false
+        type: boolean
+        default: false
+        description: 'Allow terraform init -upgrade on the target branch. Disabled by default to respect .terraform.lock.hcl.'
 
     secrets:
       AZURE_CREDENTIALS:
@@ -157,7 +162,12 @@ jobs:
         id: init_target
         continue-on-error: true
         working-directory: ${{ inputs.terraform_directory }}
-        run: terraform init -upgrade
+        run: |
+          if [ "${{ inputs.allow_provider_upgrade }}" = "true" ]; then
+            terraform init -upgrade
+          else
+            terraform init
+          fi
 
       - name: 📐 Terraform Plan (target branch)
         id: plan_target

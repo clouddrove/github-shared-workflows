@@ -67,6 +67,11 @@ on:
         type: string
         default: true
         description: 'If true, the action will securely generate a credentials file which can be used for authentication via gcloud and Google Cloud SDKs.'
+      require_lockfile:
+        required: false
+        type: boolean
+        default: false
+        description: 'Require .terraform.lock.hcl and run terraform init with -lockfile=readonly to prevent unverified provider upgrades.'
 
     secrets:
       AZURE_CREDENTIALS:
@@ -141,6 +146,7 @@ jobs:
             if [ -n "${{ inputs.terraform_version }}" ]; then
               echo "tf_version=${{ inputs.terraform_version }}" >> $GITHUB_OUTPUT
             else
+              echo "::warning::terraform_version is not set; falling back to maxVersion (${{ steps.minmax.outputs.maxVersion }}). Pass a pinned terraform_version to avoid floating releases."
               echo "tf_version=${{ steps.minmax.outputs.maxVersion }}" >> $GITHUB_OUTPUT
             fi
           fi
@@ -209,7 +215,19 @@ jobs:
       - name: 🏗️ Terraform Init & Terraform Validate
         working-directory: ${{ inputs.working_directory }}
         run: |
-          terraform init -input=false -no-color
+          if [ ! -f .terraform.lock.hcl ]; then
+            if [ "${{ inputs.require_lockfile }}" = "true" ]; then
+              echo "::error::.terraform.lock.hcl is missing in ${{ inputs.working_directory }} and require_lockfile is true."
+              exit 1
+            else
+              echo "::warning::.terraform.lock.hcl not found in ${{ inputs.working_directory }}. Commit a lock file to pin provider checksums."
+            fi
+          fi
+          if [ "${{ inputs.require_lockfile }}" = "true" ]; then
+            terraform init -input=false -no-color -lockfile=readonly
+          else
+            terraform init -input=false -no-color
+          fi
           terraform validate -no-color
 
       - name: 📋 Terraform Plan
