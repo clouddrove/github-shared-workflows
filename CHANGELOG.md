@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.1.9] - 2026-12-08
+### :bug: Bug Fixes
+- [`79b036b`](https://github.com/clouddrove/github-shared-workflows/commit/79b036bf7d5a5795618e1eb52163863a3638bb45) - **tf-drift**: match the drift issue by exact title, add drift_issue_title input *(PR [#466](https://github.com/clouddrove/github-shared-workflows/pull/466) by [@clouddrove-ci](https://github.com/clouddrove-ci))*
+- [`eeb95c6`](https://github.com/clouddrove/github-shared-workflows/commit/eeb95c666b82dc411a4e8e3ca453528689760308) - **pr-checks**: prevent shell injection in pull-request title validation *(PR [#464](https://github.com/clouddrove/github-shared-workflows/pull/464) by [@hahirwar-cd](https://github.com/hahirwar-cd))*
+  - :arrow_lower_right: *fixes issue [#438](https://github.com/clouddrove/github-shared-workflows/issues/438) opened by [@anmolnagpal](https://github.com/anmolnagpal)*
+
+
 ## [v2.1.8] - 2026-12-07
 ### :sparkles: New Features
 - [`7e70346`](https://github.com/clouddrove/github-shared-workflows/commit/7e70346682dcd5f72edb407e76314489a71cec0a) - **smurf-tf**: auto_approve input to skip the approval step *(PR [#456](https://github.com/clouddrove/github-shared-workflows/pull/456) by [@clouddrove-ci](https://github.com/clouddrove-ci))*
@@ -645,3 +652,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [v2.1.6]: https://github.com/clouddrove/github-shared-workflows/compare/v2.1.5...v2.1.6
 [v2.1.7]: https://github.com/clouddrove/github-shared-workflows/compare/v2.1.6...v2.1.7
 [v2.1.8]: https://github.com/clouddrove/github-shared-workflows/compare/v2.1.7...v2.1.8
+[v2.1.9]: https://github.com/clouddrove/github-shared-workflows/compare/v2.1.8...v2.1.9
