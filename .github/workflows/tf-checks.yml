@@ -27,7 +27,8 @@ on:
       terraform_version:
         required: false
         type: string
-        description: 'Terraform version to use. Leave empty to use latest or min/max versions.'
+        default: "1.16"
+        description: 'Terraform version to use. Defaults to "1.16"; pass empty string to use min/max versions.'
       role_duration_seconds:
         required: false
         type: number
