@@ -69,10 +69,10 @@ on:
     secrets:
       AZURE_CREDENTIALS:
         description: Azure credentials for authentication
-        required: true
+        required: false
       ARM_SUBSCRIPTION_ID:
         description: Azure Subscription ID
-        required: true
+        required: false
       AWS_ACCESS_KEY_ID:
         required: false
         description: 'AWS Access Key ID to install AWS CLI.'
