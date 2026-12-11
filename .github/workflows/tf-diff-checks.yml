@@ -55,6 +55,16 @@ on:
         required: false
         type: string
         description: 'ID of the default project to use for future API calls and invocations.'
+      allow_provider_upgrade:
+        required: false
+        type: boolean
+        default: false
+        description: 'Allow terraform init -upgrade on the target branch. Disabled by default to respect .terraform.lock.hcl.'
+      terraform_version:
+        required: false
+        type: string
+        default: "1.16"
+        description: 'Terraform version to use. Defaults to "1.16"; pass empty string to use latest.'
 
     secrets:
       AZURE_CREDENTIALS:
@@ -101,6 +111,8 @@ jobs:
 
       - name: ⚙️ Setup Terraform
         uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: ${{ inputs.terraform_version }}
 
       - name: ☁️ Install AWS CLI
         if: ${{ inputs.provider == 'aws' }}
@@ -157,7 +169,12 @@ jobs:
         id: init_target
         continue-on-error: true
         working-directory: ${{ inputs.terraform_directory }}
-        run: terraform init -upgrade
+        run: |
+          if [ "${{ inputs.allow_provider_upgrade }}" = "true" ]; then
+            terraform init -upgrade
+          else
+            terraform init
+          fi
 
       - name: 📐 Terraform Plan (target branch)
         id: plan_target
