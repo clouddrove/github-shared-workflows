@@ -73,6 +73,16 @@ on:
         type: boolean
         default: false
         description: 'Require .terraform.lock.hcl and run terraform init with -lockfile=readonly to prevent unverified provider upgrades.'
+      run_terraform_test:
+        description: 'Run terraform test in test_directory. Tests must use mocked providers; no cloud credentials are passed.'
+        required: false
+        type: boolean
+        default: false
+      test_directory:
+        description: 'Module root that holds the tests/ folder.'
+        required: false
+        type: string
+        default: './'
 
     secrets:
       AZURE_CREDENTIALS:
@@ -258,4 +268,11 @@ jobs:
           else
             grep -E '^Plan:|^No changes' plan.txt || echo "No changes."
           fi
+
+      - name: 🧬 Terraform Test
+        if: ${{ inputs.run_terraform_test == true }}
+        working-directory: ${{ inputs.test_directory }}
+        run: |
+          terraform init -backend=false -input=false -no-color
+          terraform test -no-color
 ...

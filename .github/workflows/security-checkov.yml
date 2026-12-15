@@ -75,7 +75,7 @@ jobs:
       - name: ❌ Fail if Issues Found
         if: always() && github.event_name == 'pull_request'
         run: |
-          ISSUE_COUNT=$(jq '.runs[0].results | length' results.sarif)
+          ISSUE_COUNT=$(jq '[.runs[0].results[] | select((.suppressions // []) | length == 0)] | length' results.sarif)
           echo "Checkov Issue Count: $ISSUE_COUNT"
           if [ "$ISSUE_COUNT" -gt 0 ]; then
             echo "::error::Checkov found $ISSUE_COUNT security issues. Failing the workflow."
