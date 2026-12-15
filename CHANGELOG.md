@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.2.0] - 2026-12-15
+### :sparkles: New Features
+- [`254e0f6`](https://github.com/clouddrove/github-shared-workflows/commit/254e0f62ad75a4c384c5208fff8df89714535349) - **terraform-test**: add optional terraform test step *(PR [#471](https://github.com/clouddrove/github-shared-workflows/pull/471) by [@vishwanath-acharya-cd](https://github.com/vishwanath-acharya-cd))*
+  - :arrow_lower_right: *addresses issue [#465](https://github.com/clouddrove/github-shared-workflows/issues/465) opened by [@tf-bot](https://github.com/tf-bot)*
+  - :arrow_lower_right: *addresses issue [#468](https://github.com/clouddrove/github-shared-workflows/issues/468) opened by [@tf-bot](https://github.com/tf-bot)*
+
+### :bug: Bug Fixes
+- [`8dec138`](https://github.com/clouddrove/github-shared-workflows/commit/8dec1385547f40d0768df22a09fa24af964de96c) - **tf-diff-checks**: make Azure secrets optional *(PR [#469](https://github.com/clouddrove/github-shared-workflows/pull/469) by [@hahirwar-cd](https://github.com/hahirwar-cd))*
+- [`8c44923`](https://github.com/clouddrove/github-shared-workflows/commit/8c44923434cb80f2cb20d16daaab33c1077cd3a9) - **tf-workflows**: respect lockfiles and disable default provider upgrades *(PR [#467](https://github.com/clouddrove/github-shared-workflows/pull/467) by [@ruchit-cd](https://github.com/ruchit-cd))*
+
+
 ## [v2.1.9] - 2026-12-08
 ### :bug: Bug Fixes
 - [`79b036b`](https://github.com/clouddrove/github-shared-workflows/commit/79b036bf7d5a5795618e1eb52163863a3638bb45) - **tf-drift**: match the drift issue by exact title, add drift_issue_title input *(PR [#466](https://github.com/clouddrove/github-shared-workflows/pull/466) by [@clouddrove-ci](https://github.com/clouddrove-ci))*
@@ -653,3 +664,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [v2.1.7]: https://github.com/clouddrove/github-shared-workflows/compare/v2.1.6...v2.1.7
 [v2.1.8]: https://github.com/clouddrove/github-shared-workflows/compare/v2.1.7...v2.1.8
 [v2.1.9]: https://github.com/clouddrove/github-shared-workflows/compare/v2.1.8...v2.1.9
+[v2.2.0]: https://github.com/clouddrove/github-shared-workflows/compare/v2.1.9...v2.2.0
