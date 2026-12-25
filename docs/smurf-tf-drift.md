@@ -25,6 +25,7 @@ Reusable GitHub Actions workflows for [Smurf STF](https://github.com/clouddrove/
 | `provider` | Yes | — | `aws` or `gcp` |
 | `var_file` | No | `""` | Var file path relative to `terraform_directory` |
 | `backend_config` | No | `""` | Backend config path relative to `terraform_directory` |
+| `runs_on` | No | `ubuntu-latest` | Runner label for the job. Set it to use a self-hosted runner |
 | `aws_region` | No | `us-east-1` | AWS region |
 | `terraform_version` | No | `1.5.7` | Terraform version |
 | `smurf_version` | No | `v1.1.6` | Smurf CLI version |
