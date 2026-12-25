@@ -34,6 +34,7 @@ jobs:
     with:
       working-directory:   # Need to specify working-directory as that's where the terraform files live in the source code
       slack_notification:  # If we need slack notification then its value is true else false
+      runs_on:             # Optional runner label, default ubuntu-latest. Set it to use a self-hosted runner
     secrets:
       INFRACOST_API_KEY:   # Provide Infra-Cost-API-key
       GITHUB: # Add github token here
