@@ -118,6 +118,12 @@ on:
         default: ''
         description: 'Backend config file path relative to terraform_directory.'
 
+      runs_on:
+        required: false
+        type: string
+        default: ubuntu-latest
+        description: 'Runner label for the job. Set it to use a self-hosted runner.'
+
     secrets:
       AWS_ACCESS_KEY_ID:
         required: false
@@ -158,7 +164,7 @@ on:
 jobs:
   smurf-stf-drift:
     name: 'Smurf STF Drift Check'
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runs_on }}
 
     permissions:
       contents: read
