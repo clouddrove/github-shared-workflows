@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.2.1] - 2026-12-27
+### :bug: Bug Fixes
+- [`6ed91c8`](https://github.com/clouddrove/github-shared-workflows/commit/6ed91c86d9acb0161d1d07e644edd7ab7011297b) - **runners**: Add runs_on input to infracost and smurf-tf-drift *(PR [#477](https://github.com/clouddrove/github-shared-workflows/pull/477) by [@clouddrove-ci](https://github.com/clouddrove-ci))*
+
+
 ## [v2.2.0] - 2026-12-15
 ### :sparkles: New Features
 - [`254e0f6`](https://github.com/clouddrove/github-shared-workflows/commit/254e0f62ad75a4c384c5208fff8df89714535349) - **terraform-test**: add optional terraform test step *(PR [#471](https://github.com/clouddrove/github-shared-workflows/pull/471) by [@vishwanath-acharya-cd](https://github.com/vishwanath-acharya-cd))*
@@ -665,3 +670,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [v2.1.8]: https://github.com/clouddrove/github-shared-workflows/compare/v2.1.7...v2.1.8
 [v2.1.9]: https://github.com/clouddrove/github-shared-workflows/compare/v2.1.8...v2.1.9
 [v2.2.0]: https://github.com/clouddrove/github-shared-workflows/compare/v2.1.9...v2.2.0
+[v2.2.1]: https://github.com/clouddrove/github-shared-workflows/compare/v2.2.0...v2.2.1
