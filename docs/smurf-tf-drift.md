@@ -53,8 +53,8 @@ Reusable GitHub Actions workflows for [Smurf STF](https://github.com/clouddrove/
 | Result | Job outcome |
 |--------|-------------|
 | No plan changes | Pass |
-| Update/replace/destroy in plan | Fail + drift issue |
-| Create-only plan (no state yet) | Fail with bootstrap message |
+| Any managed change in plan, and the state has resources (includes a resource deleted outside Terraform, or new code not applied yet) | Drift issue, and fail when `fail_on_drift` is true |
+| Create-only plan and an empty state | Pass with a bootstrap message in the job summary |
 | Init/validate/plan error | Fail |
 
 ---
