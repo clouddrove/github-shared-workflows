@@ -186,6 +186,12 @@ on:
           required: false
           description: Private SSH key used for secure Git repository access.
 
+# terraform init gives up on a registry request after 2 tries of 10 s, so one slow
+# answer from registry.terraform.io fails the job. Wait longer and try more often.
+env:
+  TF_REGISTRY_CLIENT_TIMEOUT: "20"
+  TF_REGISTRY_DISCOVERY_RETRY: "4"
+
 jobs:
 
   terraform-plan:

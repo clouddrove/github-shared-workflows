@@ -161,6 +161,12 @@ on:
         description: 'Terraform drift result: 0 clean, 2 drift, 3 bootstrap.'
         value: ${{ jobs.smurf-stf-drift.outputs.plan_exit_code }}
 
+# terraform init gives up on a registry request after 2 tries of 10 s, so one slow
+# answer from registry.terraform.io fails the job. Wait longer and try more often.
+env:
+  TF_REGISTRY_CLIENT_TIMEOUT: "20"
+  TF_REGISTRY_DISCOVERY_RETRY: "4"
+
 jobs:
   smurf-stf-drift:
     name: 'Smurf STF Drift Check'
