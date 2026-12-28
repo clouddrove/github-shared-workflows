@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.2.3] - 2026-12-28
+### :bug: Bug Fixes
+- [`8a58678`](https://github.com/clouddrove/github-shared-workflows/commit/8a586789b6ef22f67cdad4f710a6be0000afcba5) - **terraform**: Wait longer and retry more on slow registry answers *(PR [#480](https://github.com/clouddrove/github-shared-workflows/pull/480) by [@clouddrove-ci](https://github.com/clouddrove-ci))*
+
+
 ## [v2.2.2] - 2026-12-28
 ### :bug: Bug Fixes
 - [`6908643`](https://github.com/clouddrove/github-shared-workflows/commit/6908643babd026b31d0a43e765a71634faa99b46) - **drift**: Report resources deleted outside Terraform as drift *(PR [#478](https://github.com/clouddrove/github-shared-workflows/pull/478) by [@clouddrove-ci](https://github.com/clouddrove-ci))*
@@ -678,3 +683,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [v2.2.0]: https://github.com/clouddrove/github-shared-workflows/compare/v2.1.9...v2.2.0
 [v2.2.1]: https://github.com/clouddrove/github-shared-workflows/compare/v2.2.0...v2.2.1
 [v2.2.2]: https://github.com/clouddrove/github-shared-workflows/compare/v2.2.1...v2.2.2
+[v2.2.3]: https://github.com/clouddrove/github-shared-workflows/compare/v2.2.2...v2.2.3
