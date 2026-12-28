@@ -393,13 +393,16 @@ jobs:
             const title = process.env.ISSUE_TITLE;
             const creator = 'github-actions[bot]';
 
-            const issues = await github.rest.issues.listForRepo({
+            // listForRepo has no title filter (a title parameter is ignored), so
+            // match the exact title here; otherwise any open bot issue is picked.
+            const open = await github.paginate(github.rest.issues.listForRepo, {
               owner: context.repo.owner,
               repo: context.repo.repo,
               state: 'open',
               creator,
-              title,
+              per_page: 100,
             });
+            const issues = { data: open.filter(i => !i.pull_request && i.title === title) };
 
             if (issues.data.length > 0) {
               const issue = issues.data[0];
@@ -474,13 +477,16 @@ jobs:
             const title = process.env.ISSUE_TITLE;
             const creator = 'github-actions[bot]';
 
-            const issues = await github.rest.issues.listForRepo({
+            // listForRepo has no title filter (a title parameter is ignored), so
+            // match the exact title here; otherwise any open bot issue is picked.
+            const open = await github.paginate(github.rest.issues.listForRepo, {
               owner: context.repo.owner,
               repo: context.repo.repo,
               state: 'open',
               creator,
-              title,
+              per_page: 100,
             });
+            const issues = { data: open.filter(i => !i.pull_request && i.title === title) };
 
             for (const issue of issues.data) {
               await github.rest.issues.update({
