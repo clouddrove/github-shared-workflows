@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.2.2] - 2026-12-28
+### :bug: Bug Fixes
+- [`6908643`](https://github.com/clouddrove/github-shared-workflows/commit/6908643babd026b31d0a43e765a71634faa99b46) - **drift**: Report resources deleted outside Terraform as drift *(PR [#478](https://github.com/clouddrove/github-shared-workflows/pull/478) by [@clouddrove-ci](https://github.com/clouddrove-ci))*
+- [`b62a0cb`](https://github.com/clouddrove/github-shared-workflows/commit/b62a0cb5a90744085271ea959184088dbe6c7886) - **drift**: Match the drift issue by exact title in smurf-tf-drift *(PR [#479](https://github.com/clouddrove/github-shared-workflows/pull/479) by [@clouddrove-ci](https://github.com/clouddrove-ci))*
+
+
 ## [v2.2.1] - 2026-12-27
 ### :bug: Bug Fixes
 - [`6ed91c8`](https://github.com/clouddrove/github-shared-workflows/commit/6ed91c86d9acb0161d1d07e644edd7ab7011297b) - **runners**: Add runs_on input to infracost and smurf-tf-drift *(PR [#477](https://github.com/clouddrove/github-shared-workflows/pull/477) by [@clouddrove-ci](https://github.com/clouddrove-ci))*
@@ -671,3 +677,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [v2.1.9]: https://github.com/clouddrove/github-shared-workflows/compare/v2.1.8...v2.1.9
 [v2.2.0]: https://github.com/clouddrove/github-shared-workflows/compare/v2.1.9...v2.2.0
 [v2.2.1]: https://github.com/clouddrove/github-shared-workflows/compare/v2.2.0...v2.2.1
+[v2.2.2]: https://github.com/clouddrove/github-shared-workflows/compare/v2.2.1...v2.2.2
